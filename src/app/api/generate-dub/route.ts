@@ -4,7 +4,6 @@ import { createVideoProcessorService } from '@/services/videoProcessor';
 import { storage } from '@/lib/storage';
 import { jobQueue } from '@/lib/queue';
 import { GenerateDubRequest, GenerateDubResponse, ProcessingJob, TranscriptSegment } from '@/types';
-import * as path from 'path';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -27,6 +26,7 @@ jobQueue.setProcessor(async (job: ProcessingJob, data) => {
     
     for (let i = 0; i < totalSegments; i++) {
       const segment = transcriptSegments[i];
+      if (!segment) continue;
       
       // Update progress
       const segmentProgress = 20 + Math.floor((i / totalSegments) * 40);
@@ -49,10 +49,10 @@ jobQueue.setProcessor(async (job: ProcessingJob, data) => {
     
     // Create audio segments with timing
     const audioSegments = transcriptSegments.map((segment, i) => ({
-      path: audioSegmentPaths[i],
+      path: audioSegmentPaths[i] ?? '',
       startTime: segment.startTime,
       duration: segment.endTime - segment.startTime,
-    }));
+    })).filter(s => s.path !== '');
     
     // Merge audio segments with proper timing
     console.log('Merging audio segments...');

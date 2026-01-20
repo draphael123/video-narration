@@ -13,7 +13,7 @@ import {
 } from '@/components';
 import { VideoMetadata, Transcript, VoiceOption, TranscriptSegment } from '@/types';
 import { cn, formatDuration } from '@/lib/utils';
-import { useBeforeUnload, useDubbingProgress, useAppShortcuts, useVideoPlayerShortcuts } from '@/hooks';
+import { useBeforeUnload, useDubbingProgress, useAppShortcuts } from '@/hooks';
 
 type Mode = 'single' | 'batch';
 
@@ -36,7 +36,8 @@ export default function Home() {
   
   // Voice state
   const [selectedVoice, setSelectedVoice] = useState<VoiceOption | null>(null);
-  const [segmentVoices, setSegmentVoices] = useState<Record<string, string>>({});
+  // Segment-level voice selection (for future use)
+  const [_segmentVoices, _setSegmentVoices] = useState<Record<string, string>>({});
   
   // Voice settings
   const [speed, setSpeed] = useState(1.0);
@@ -105,7 +106,6 @@ export default function Home() {
         setCurrentStep((currentStep - 1) as Step);
       }
     },
-    onReset: reset,
     enabled: !isProcessing,
   });
 
@@ -177,7 +177,7 @@ export default function Home() {
   };
 
   const handleSegmentVoiceChange = (segmentId: string, voiceId: string) => {
-    setSegmentVoices(prev => ({
+    _setSegmentVoices(prev => ({
       ...prev,
       [segmentId]: voiceId,
     }));
@@ -259,7 +259,7 @@ export default function Home() {
     setIsTranscribing(false);
     setTranscribeError(null);
     setSelectedVoice(null);
-    setSegmentVoices({});
+    _setSegmentVoices({});
     setSpeed(1.0);
     setPitch(0);
     setJobId(null);

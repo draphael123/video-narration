@@ -143,14 +143,14 @@ class JobQueue {
   getQueueStats(): { pending: number; processing: number; completed: number; failed: number } {
     let pending = 0, processing = 0, completed = 0, failed = 0;
     
-    for (const job of this.jobs.values()) {
+    Array.from(this.jobs.values()).forEach(job => {
       switch (job.status) {
         case 'queued': pending++; break;
         case 'processing': processing++; break;
         case 'completed': completed++; break;
         case 'failed': failed++; break;
       }
-    }
+    });
     
     return { pending, processing, completed, failed };
   }
@@ -158,16 +158,21 @@ class JobQueue {
   // Cleanup old jobs (call periodically)
   cleanup(maxAgeMs: number = 3600000): void {
     const now = Date.now();
+    const idsToDelete: string[] = [];
     
-    for (const [id, job] of this.jobs.entries()) {
+    Array.from(this.jobs.entries()).forEach(([id, job]) => {
       if (
         (job.status === 'completed' || job.status === 'failed' || job.status === 'cancelled') &&
         now - job.updatedAt.getTime() > maxAgeMs
       ) {
-        this.jobs.delete(id);
-        this.jobData.delete(id);
+        idsToDelete.push(id);
       }
-    }
+    });
+    
+    idsToDelete.forEach(id => {
+      this.jobs.delete(id);
+      this.jobData.delete(id);
+    });
   }
 }
 

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { storage } from '@/lib/storage';
 import { createVideoProcessorService } from '@/services/videoProcessor';
 import { UploadResponse, VideoMetadata } from '@/types';
-import { isValidVideoFile, SUPPORTED_VIDEO_EXTENSIONS } from '@/lib/utils';
+import { SUPPORTED_VIDEO_EXTENSIONS } from '@/lib/utils';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

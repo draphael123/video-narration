@@ -6,7 +6,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { jobId: string } }
 ): Promise<NextResponse<JobStatusResponse>> {
   try {
@@ -43,7 +43,7 @@ export async function GET(
 
 // Cancel a job
 export async function DELETE(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { jobId: string } }
 ): Promise<NextResponse> {
   try {

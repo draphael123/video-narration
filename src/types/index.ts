@@ -123,7 +123,7 @@ export interface ITextToSpeechService {
 }
 
 export interface IVideoDownloadService {
-  download(url: string, outputPath: string): Promise<VideoMetadata>;
+  download(url: string, outputPath?: string): Promise<VideoMetadata>;
   isSupported(url: string): boolean;
   getVideoInfo(url: string): Promise<Partial<VideoMetadata>>;
 }

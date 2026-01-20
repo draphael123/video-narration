@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { storage } from '@/lib/storage';
 import * as fs from 'fs';
-import * as path from 'path';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { videoId: string } }
 ): Promise<NextResponse> {
   try {
@@ -59,7 +58,7 @@ export async function GET(
 
 // Stream endpoint for preview
 export async function HEAD(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { videoId: string } }
 ): Promise<NextResponse> {
   try {

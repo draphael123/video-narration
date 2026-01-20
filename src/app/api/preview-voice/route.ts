@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createTextToSpeechService } from '@/services/textToSpeech';
 import { validate, voiceIdSchema } from '@/lib/validation';
-import { withRateLimit, rateLimiters_config, getClientToken } from '@/lib/rate-limit';
+import { withRateLimit } from '@/lib/rate-limit';
 import { z } from 'zod';
 
 export const runtime = 'nodejs';
@@ -32,7 +32,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
     const audioBuffer = await ttsService.generateSpeech(text, voiceId);
 
     // Return audio as response
-    return new NextResponse(audioBuffer, {
+    return new NextResponse(new Uint8Array(audioBuffer), {
       status: 200,
       headers: {
         'Content-Type': 'audio/mpeg',
