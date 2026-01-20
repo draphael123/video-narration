@@ -1,0 +1,271 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a1929;
+  --foreground: #e2e8f0;
+  --accent: #ff3366;
+  --accent-glow: rgba(255, 51, 102, 0.4);
+  --card-bg: rgba(16, 42, 67, 0.7);
+  --border-color: rgba(99, 125, 152, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Satoshi', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(16, 42, 67, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 125, 152, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 125, 152, 0.6);
+}
+
+/* Background patterns */
+.mesh-bg {
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(255, 51, 102, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(34, 197, 94, 0.05) 0%, transparent 70%),
+    linear-gradient(180deg, #0a1929 0%, #102a43 50%, #0a1929 100%);
+}
+
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(99, 125, 152, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 125, 152, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(16, 42, 67, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(99, 125, 152, 0.2);
+  border-radius: 16px;
+}
+
+/* Glow effects */
+.glow-accent {
+  box-shadow: 0 0 20px var(--accent-glow), 0 0 40px rgba(255, 51, 102, 0.2);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply px-6 py-3 rounded-xl font-medium transition-all duration-300;
+  background: linear-gradient(135deg, #ff3366 0%, #ed1152 100%);
+  box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 51, 102, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-xl font-medium transition-all duration-300;
+  background: rgba(99, 125, 152, 0.2);
+  border: 1px solid rgba(99, 125, 152, 0.3);
+}
+
+.btn-secondary:hover {
+  background: rgba(99, 125, 152, 0.3);
+  border-color: rgba(99, 125, 152, 0.5);
+}
+
+/* Input styles */
+.input-field {
+  @apply w-full px-4 py-3 rounded-xl transition-all duration-300;
+  background: rgba(16, 42, 67, 0.6);
+  border: 1px solid rgba(99, 125, 152, 0.2);
+  color: var(--foreground);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.1);
+}
+
+.input-field::placeholder {
+  color: rgba(159, 179, 200, 0.6);
+}
+
+/* Step indicator */
+.step-indicator {
+  @apply flex items-center justify-center w-10 h-10 rounded-full font-bold transition-all duration-300;
+}
+
+.step-indicator.active {
+  background: linear-gradient(135deg, #ff3366 0%, #ed1152 100%);
+  box-shadow: 0 0 20px rgba(255, 51, 102, 0.4);
+}
+
+.step-indicator.completed {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+.step-indicator.pending {
+  background: rgba(99, 125, 152, 0.3);
+  color: rgba(159, 179, 200, 0.6);
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-2 rounded-full overflow-hidden;
+  background: rgba(99, 125, 152, 0.2);
+}
+
+.progress-bar-fill {
+  @apply h-full rounded-full transition-all duration-500 ease-out;
+  background: linear-gradient(90deg, #ff3366 0%, #a855f7 100%);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 51, 102, 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 125, 152, 0.1) 25%,
+    rgba(99, 125, 152, 0.2) 50%,
+    rgba(99, 125, 152, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Video player */
+video {
+  border-radius: 12px;
+  background: #000;
+}
+
+/* Transcript segment */
+.transcript-segment {
+  @apply p-4 rounded-xl cursor-pointer transition-all duration-200;
+  background: rgba(99, 125, 152, 0.1);
+  border: 1px solid transparent;
+}
+
+.transcript-segment:hover {
+  background: rgba(99, 125, 152, 0.2);
+  border-color: rgba(99, 125, 152, 0.3);
+}
+
+.transcript-segment.active {
+  background: rgba(255, 51, 102, 0.1);
+  border-color: rgba(255, 51, 102, 0.3);
+}
+
+/* Voice card */
+.voice-card {
+  @apply p-4 rounded-xl cursor-pointer transition-all duration-200;
+  background: rgba(99, 125, 152, 0.1);
+  border: 2px solid transparent;
+}
+
+.voice-card:hover {
+  background: rgba(99, 125, 152, 0.2);
+  border-color: rgba(99, 125, 152, 0.3);
+}
+
+.voice-card.selected {
+  background: rgba(255, 51, 102, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(255, 51, 102, 0.2);
+}
+
+/* Tooltip */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 8px 12px;
+  background: rgba(16, 42, 67, 0.95);
+  border: 1px solid rgba(99, 125, 152, 0.3);
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
